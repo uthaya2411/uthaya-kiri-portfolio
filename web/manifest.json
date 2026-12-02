@@ -1,0 +1,35 @@
+{
+    "name": "Uthaya Kiri — Mobile Application Developer",
+    "short_name": "Uthaya Kiri",
+    "start_url": ".",
+    "display": "browser",
+    "background_color": "#000000",
+    "theme_color": "#6D001A",
+    "description": "Uthaya Kiri — Senior Flutter & Native Android Engineer Portfolio (IDFC FIRST Bharat, TouchTier, Smiligence).",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

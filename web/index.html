@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Uthaya Kiri — Mobile Application Developer (Flutter · Kotlin · Android)</title>
+  <meta name="description" content="Uthaya Kiri — Mobile Application Developer with 3.5+ years building zero-downtime FinTech & hospitality apps across IDFC FIRST Bharat, TouchTier, and Smiligence.">
+  <meta name="theme-color" content="#6D001A">
+
+  <!-- Open Graph / WhatsApp / LinkedIn Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Uthaya Kiri — Mobile Application Developer">
+  <meta property="og:description" content="8,000+ Enterprise Users · 30+ Android-to-Flutter Modules · 100% Crash-Free Hospitality Apps. Built with Flutter, Dart, Kotlin & Clean MVVM.">
+  <meta property="og:image" content="og-image.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Uthaya Kiri — Mobile Application Developer">
+  <meta name="twitter:description" content="Senior Flutter & Android Architect · IDFC FIRST Bharat, TouchTier Technology, Smiligence.">
+  <meta name="twitter:image" content="og-image.jpg">
+
+  <!-- Icons -->
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      color: #ffffff;
+      overflow-x: hidden;
+      overscroll-behavior: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 42%, rgba(109, 0, 26, 0.34), #000000 70%);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-mark {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: #080808;
+      border: 1.5px solid #6D001A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 40px rgba(109, 0, 26, 0.45);
+      animation: pulseMark 1.5s ease-in-out infinite;
+    }
+
+    .loader-title {
+      margin-top: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .loader-sub {
+      margin-top: 7px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: #B8324F;
+    }
+
+    .loader-bar-track {
+      margin-top: 24px;
+      width: 180px;
+      height: 2.5px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .loader-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #6D001A, #B8324F);
+      border-radius: 999px;
+      animation: fillSplashProgress 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pulseMark {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes fillSplashProgress {
+      0% { width: 8%; }
+      70% { width: 86%; }
+      100% { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="preloader" aria-label="Loading Uthaya Kiri Portfolio">
+    <div class="loader-mark">
+      <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M13 18V40C13 46.5 17.5 50 22 50C26.5 50 30 46.5 30 40V18" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M39 18V50" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+        <path d="M41 35L52 50" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+        <path d="M51 18L40 35" stroke="#B8324F" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="loader-title">Uthaya Kiri</div>
+    <div class="loader-sub">FLUTTER · KOTLIN · ANDROID</div>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var splashStartMs = Date.now();
+      var params = new URLSearchParams(window.location.search);
+      var minDurationMs = params.get('rec') === '1' ? 0 : 450;
+      var flutterReady = false;
+      var minTimeElapsed = minDurationMs === 0;
+
+      function tryDismissSplash() {
+        if (!flutterReady || !minTimeElapsed) return;
+        var loader = document.getElementById('preloader');
+        if (loader) {
+          loader.classList.add('hidden');
+          setTimeout(function () {
+            if (loader && loader.parentNode) {
+              loader.parentNode.removeChild(loader);
+            }
+          }, 480);
+        }
+      }
+
+      setTimeout(function () {
+        minTimeElapsed = true;
+        tryDismissSplash();
+      }, minDurationMs);
+
+      window.addEventListener('flutter-first-frame', function () {
+        flutterReady = true;
+        var elapsed = Date.now() - splashStartMs;
+        if (elapsed >= minDurationMs) {
+          minTimeElapsed = true;
+          tryDismissSplash();
+        }
+      });
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
