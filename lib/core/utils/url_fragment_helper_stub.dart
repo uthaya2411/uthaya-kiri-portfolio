@@ -1,7 +1,14 @@
 /// Fallback URL fragment helper for non-web / VM widget tests.
+void configureWebUrlStrategy() {}
+
+String normalizeFragment(String raw) {
+  final cleaned = raw.trim().toLowerCase();
+  if (cleaned.isEmpty) return '';
+  return cleaned.replaceAll(RegExp(r'^[#/]+|/+$'), '');
+}
+
 String readCurrentUrlFragment() {
-  final frag = Uri.base.fragment;
-  return frag.trim().toLowerCase();
+  return normalizeFragment(Uri.base.fragment);
 }
 
 void replaceUrlFragment(String fragment) {}

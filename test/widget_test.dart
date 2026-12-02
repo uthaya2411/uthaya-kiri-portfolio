@@ -590,4 +590,28 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('Direct URL deep links open Jupiter case study and Resume modal cleanly',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1440, 938);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const UthayaPortfolioApp(initialFragment: 'jupiter'));
+    await tester.pump(const Duration(milliseconds: 900));
+
+    expect(find.text('3D APPLICATION SHOWCASE (5 / 9)'), findsOneWidget);
+    expect(find.text('01 / CONTEXT & STAKES'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+
+    await tester.pumpWidget(const UthayaPortfolioApp(initialFragment: '#/resume'));
+    await tester.pump(const Duration(milliseconds: 900));
+
+    expect(find.text('EXPERIENCE'), findsOneWidget);
+    expect(find.text('EDUCATION'), findsAtLeastNWidgets(2));
+    expect(tester.takeException(), isNull);
+  });
 }

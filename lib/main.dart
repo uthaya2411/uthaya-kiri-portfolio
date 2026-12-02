@@ -21,8 +21,15 @@ import 'presentation/widgets/sections/testimonials_section.dart';
 import 'presentation/widgets/sections/trust_section.dart';
 
 void main() {
+  configureWebUrlStrategy();
   final isRecorder = Uri.base.queryParameters['rec'] == '1';
-  runApp(UthayaPortfolioApp(recorderMode: isRecorder));
+  final initialFragment = readCurrentUrlFragment();
+  runApp(
+    UthayaPortfolioApp(
+      recorderMode: isRecorder,
+      initialFragment: initialFragment,
+    ),
+  );
 }
 
 class _PortfolioScrollBehavior extends MaterialScrollBehavior {
@@ -41,9 +48,11 @@ class UthayaPortfolioApp extends StatelessWidget {
   const UthayaPortfolioApp({
     super.key,
     this.recorderMode = false,
+    this.initialFragment = '',
   });
 
   final bool recorderMode;
+  final String initialFragment;
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +72,22 @@ class UthayaPortfolioApp extends StatelessWidget {
             child: child ?? const SizedBox.shrink(),
           );
         },
-        home: PortfolioLandingPage(recorderMode: recorderMode),
+        onGenerateInitialRoutes: (_) => [
+          MaterialPageRoute<void>(
+            settings: const RouteSettings(name: '/'),
+            builder: (_) => PortfolioLandingPage(
+              recorderMode: recorderMode,
+              initialFragment: initialFragment,
+            ),
+          ),
+        ],
+        onUnknownRoute: (settings) => MaterialPageRoute<void>(
+          settings: const RouteSettings(name: '/'),
+          builder: (_) => PortfolioLandingPage(
+            recorderMode: recorderMode,
+            initialFragment: initialFragment,
+          ),
+        ),
       ),
     );
   }
@@ -71,9 +95,14 @@ class UthayaPortfolioApp extends StatelessWidget {
 
 /// Primary landing view coordinating scroll-linked animations with Riverpod ViewModels.
 class PortfolioLandingPage extends ConsumerStatefulWidget {
-  const PortfolioLandingPage({super.key, this.recorderMode = false});
+  const PortfolioLandingPage({
+    super.key,
+    this.recorderMode = false,
+    this.initialFragment = '',
+  });
 
   final bool recorderMode;
+  final String initialFragment;
 
   @override
   ConsumerState<PortfolioLandingPage> createState() => _PortfolioLandingPageState();
@@ -124,11 +153,24 @@ class _PortfolioLandingPageState extends ConsumerState<PortfolioLandingPage>
     _disposeFragmentListener = listenUrlFragmentChanges(_handleUrlFragment);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _updateScrollMetrics();
-      final initialFrag = readCurrentUrlFragment();
-      if (initialFrag.isNotEmpty) {
-        _handleUrlFragment(initialFrag);
+      final startupFrag = widget.initialFragment.trim().isNotEmpty
+          ? widget.initialFragment.trim()
+          : readCurrentUrlFragment();
+      if (startupFrag.isNotEmpty) {
+        _handleUrlFragment(startupFrag);
       }
     });
+  }
+
+  @override
+  void didUpdateWidget(covariant PortfolioLandingPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialFragment != oldWidget.initialFragment &&
+        widget.initialFragment.trim().isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _handleUrlFragment(widget.initialFragment);
+      });
+    }
   }
 
   @override
@@ -329,32 +371,57 @@ class _PortfolioLandingPageState extends ConsumerState<PortfolioLandingPage>
     }
   }
 
-  void _handleUrlFragment(String fragment) {
+  void _handleUrlFragment(String rawFragment) {
     if (!mounted) return;
+    var fragment = rawFragment.trim().toLowerCase();
+    while (fragment.startsWith('#') || fragment.startsWith('/')) {
+      fragment = fragment.substring(1);
+    }
+    while (fragment.endsWith('/')) {
+      fragment = fragment.substring(0, fragment.length - 1);
+    }
+    if (fragment.isEmpty) return;
+
+    void popModalsIfOpen() {
+      final nav = Navigator.of(context);
+      if (nav.canPop()) {
+        nav.popUntil((route) => route.isFirst);
+      }
+    }
+
     switch (fragment) {
       case 'work':
       case 'projects':
+        popModalsIfOpen();
         ref.read(portfolioNavigationProvider.notifier).setActiveNav(1);
         _scrollToKey(_workKey);
       case 'about':
       case 'proof':
+        popModalsIfOpen();
         ref.read(portfolioNavigationProvider.notifier).setActiveNav(2);
         _scrollToKey(_trustKey);
       case 'contact':
       case 'inquiries':
+        popModalsIfOpen();
         ref.read(portfolioNavigationProvider.notifier).setActiveNav(3);
         _scrollToKey(_contactKey);
       case 'jupiter':
+        popModalsIfOpen();
         _openCaseStudyByIndex(0, initialShot: 4);
       case 'touchtier':
+        popModalsIfOpen();
         _openCaseStudyByIndex(1);
       case 'garage-guys':
+        popModalsIfOpen();
         _openCaseStudyByIndex(2);
       case 'trackly':
+        popModalsIfOpen();
         _openCaseStudyByIndex(3);
       case 'resume':
+        popModalsIfOpen();
         showPortfolioResumeModal(context);
       case 'home':
+        popModalsIfOpen();
         _scrollToTop();
     }
   }
