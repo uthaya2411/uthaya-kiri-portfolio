@@ -274,7 +274,7 @@ class _HeroSectionState extends ConsumerState<HeroSection> {
                                     ),
                                     SizedBox(width: 8 * u),
                                     Text(
-                                      'FLUTTER · KOTLIN · ANDROID  ·  3.5+ YRS  ·  OPEN TO SENIOR ROLES',
+                                      'FLUTTER · KOTLIN · ANDROID  ·  3.5+ YRS',
                                       style: PortfolioType.archivo(
                                         size: 11 * u,
                                         weight: 640,

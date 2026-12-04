@@ -22,9 +22,9 @@ void main() {
     await tester.pumpWidget(const UthayaPortfolioApp());
     await tester.pump(const Duration(milliseconds: 1700));
 
-    expect(find.text('MOBILE'), findsOneWidget);
-    expect(find.text('SYSTEMS'), findsOneWidget);
-    expect(find.text('AT SCALE.'), findsOneWidget);
+    expect(find.text('SENIOR'), findsOneWidget);
+    expect(find.text('FLUTTER'), findsOneWidget);
+    expect(find.text('ENGINEER.'), findsOneWidget);
     expect(find.text('UTHAYA KIRI'), findsAtLeastNWidgets(1));
     expect(find.text('Engineering\nCase Studies'), findsOneWidget);
     expect(find.text('Professional Experience & Credentials'), findsOneWidget);
@@ -33,17 +33,14 @@ void main() {
     expect(find.text('Chat on WhatsApp ↗'), findsOneWidget);
     expect(find.text('LinkedIn ↗'), findsAtLeastNWidgets(2));
     expect(find.text('GitHub ↗'), findsAtLeastNWidgets(2));
-    expect(find.text('Built to Earn Trust\nin Production'), findsOneWidget);
-    expect(find.text('Let’s Architect Your\nNext Mobile Flagship'), findsOneWidget);
+    // Testimonials are hidden until named quotes exist.
+    expect(find.text('Built to Earn Trust\nin Production'), findsNothing);
+    expect(find.text('Hiring a Senior\nMobile Engineer?'), findsOneWidget);
     expect(find.text('OPEN CASE STUDY ↗'), findsNWidgets(4));
     expect(find.text('Explore Case Study & Architecture'), findsNWidgets(4));
     expect(find.byType(BrandIcon), findsAtLeastNWidgets(12));
-    expect(
-      find.byWidgetPredicate(
-        (w) => w is BrandIcon && w.kind == SocialBrandKind.phone,
-      ),
-      findsAtLeastNWidgets(2),
-    );
+    // Phone number is intentionally not displayed on the page.
+    expect(find.textContaining('9942467246'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -57,8 +54,8 @@ void main() {
     await tester.pumpWidget(const UthayaPortfolioApp());
     await tester.pump(const Duration(milliseconds: 1700));
 
-    expect(find.text('MOBILE'), findsOneWidget);
-    expect(find.text('AT SCALE.'), findsOneWidget);
+    expect(find.text('SENIOR'), findsOneWidget);
+    expect(find.text('ENGINEER.'), findsOneWidget);
     expect(find.text('Engineering\nCase Studies'), findsOneWidget);
     expect(find.text('TAP TO OPEN ↗'), findsNWidgets(4));
     expect(find.text('Explore Case Study & Architecture'), findsNWidgets(4));
@@ -538,7 +535,7 @@ void main() {
     expect(find.text('RIVERPOD · LIVE SYNC'), findsOneWidget);
 
     // 3. Mailto inquiry button emits toast cleanly
-    final sendEmailBtn = find.text('Send via Email ↗');
+    final sendEmailBtn = find.text('Send Email ↗');
     await Scrollable.ensureVisible(
       tester.element(sendEmailBtn),
       alignment: 0.5,
