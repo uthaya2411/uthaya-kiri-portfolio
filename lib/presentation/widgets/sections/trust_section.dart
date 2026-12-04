@@ -595,36 +595,7 @@ class TrustSection extends ConsumerWidget {
   }
 
   Widget _buildBurgundyAwardsCard(double u, int count100) {
-    final laurelWidget = Center(
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: SizedBox(
-          width: 158 * u,
-          height: 104 * u,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              CustomPaint(
-                size: Size(158 * u, 104 * u),
-                painter: const LaurelWreathPainter(color: Color(0xFFE0E0E0)),
-              ),
-              Text(
-                'TOP MOBILE\nENGINEER\nFLUTTER\n2026',
-                textAlign: TextAlign.center,
-                style: PortfolioType.archivo(
-                  size: 9.2 * u,
-                  weight: 700,
-                  width: 110,
-                  color: PortfolioColors.textLight,
-                  height: 1.15,
-                  letterSpacing: 0.08 * 9.2 * u,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+    const laurelWidget = SizedBox.shrink();
 
     return Container(
       height: isMobile ? null : 360 * u,

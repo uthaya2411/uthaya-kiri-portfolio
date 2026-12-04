@@ -274,7 +274,7 @@ class _HeroSectionState extends ConsumerState<HeroSection> {
                                     ),
                                     SizedBox(width: 8 * u),
                                     Text(
-                                      'FLUTTER · KOTLIN · ANDROID ARCHITECT  ·  3.5+ YRS',
+                                      'FLUTTER · KOTLIN · ANDROID  ·  3.5+ YRS  ·  OPEN TO SENIOR ROLES',
                                       style: PortfolioType.archivo(
                                         size: 11 * u,
                                         weight: 640,
@@ -291,7 +291,7 @@ class _HeroSectionState extends ConsumerState<HeroSection> {
                             _MaskedLineReveal(
                               progress: _staggerProgress(t, 0.05, 0.85),
                               child: Text(
-                                'MOBILE',
+                                'SENIOR',
                                 style: PortfolioType.archivo(
                                   size: 82 * u,
                                   weight: 700,
@@ -305,7 +305,7 @@ class _HeroSectionState extends ConsumerState<HeroSection> {
                             _MaskedLineReveal(
                               progress: _staggerProgress(t, 0.14, 0.85),
                               child: Text(
-                                'SYSTEMS',
+                                'FLUTTER',
                                 style: PortfolioType.archivo(
                                   size: 82 * u,
                                   weight: 700,
@@ -319,7 +319,7 @@ class _HeroSectionState extends ConsumerState<HeroSection> {
                             _MaskedLineReveal(
                               progress: _staggerProgress(t, 0.23, 0.85),
                               child: Text(
-                                'AT SCALE.',
+                                'ENGINEER.',
                                 style: PortfolioType.archivo(
                                   size: 82 * u,
                                   weight: 700,
@@ -337,7 +337,7 @@ class _HeroSectionState extends ConsumerState<HeroSection> {
                               child: SizedBox(
                                 width: 560 * u,
                                 child: Text(
-                                  'Architecting zero-downtime Flutter & native Android apps—from 8,000+ user FinTech operations at IDFC FIRST Bharat to 100% crash-free hospitality suites.',
+                                  'I moved IDFC FIRST Bharat\'s field app—30+ native Android modules, 8,000+ daily users—to Flutter with zero downtime, and shipped 7 crash-free hospitality apps to Google Play.',
                                   style: PortfolioType.interTight(
                                     size: 16.5 * u,
                                     weight: 500,
@@ -381,7 +381,7 @@ class _HeroSectionState extends ConsumerState<HeroSection> {
                                     reducedMotion: widget.reducedMotion,
                                     onTap: widget.onContactTap,
                                     child: Text(
-                                      'Book Inquiry Call ↗',
+                                      'Email Me ↗',
                                       style: PortfolioType.interTight(
                                         size: 14 * u,
                                         weight: 600,
@@ -499,7 +499,7 @@ class _HeroSectionState extends ConsumerState<HeroSection> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'MOBILE',
+                    'SENIOR',
                     style: PortfolioType.archivo(
                       size: 54 * u,
                       weight: 700,
@@ -510,7 +510,7 @@ class _HeroSectionState extends ConsumerState<HeroSection> {
                     ),
                   ),
                   Text(
-                    'SYSTEMS',
+                    'FLUTTER',
                     style: PortfolioType.archivo(
                       size: 54 * u,
                       weight: 700,
@@ -521,7 +521,7 @@ class _HeroSectionState extends ConsumerState<HeroSection> {
                     ),
                   ),
                   Text(
-                    'AT SCALE.',
+                    'ENGINEER.',
                     style: PortfolioType.archivo(
                       size: 54 * u,
                       weight: 700,
@@ -536,7 +536,7 @@ class _HeroSectionState extends ConsumerState<HeroSection> {
             ),
             SizedBox(height: 14 * u),
             Text(
-              'Architecting zero-downtime Flutter & native Android apps—from 8,000+ user FinTech operations to 100% crash-free hospitality suites.',
+              'I moved IDFC FIRST Bharat\'s field app—30+ native modules, 8,000+ daily users—to Flutter with zero downtime, and shipped 7 crash-free apps to Google Play.',
               style: PortfolioType.interTight(
                 size: 14 * u,
                 weight: 500,

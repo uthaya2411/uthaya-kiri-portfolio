@@ -32,6 +32,8 @@ void main() {
   );
 }
 
+const bool _showTestimonials = false;
+
 class _PortfolioScrollBehavior extends MaterialScrollBehavior {
   const _PortfolioScrollBehavior();
 
@@ -583,6 +585,8 @@ class _PortfolioLandingPageState extends ConsumerState<PortfolioLandingPage>
                                 scrollListenable: _scrollController,
                               ),
                       ),
+                      // Testimonials hidden until named, attributable quotes exist.
+                      if (_showTestimonials)
                       RepaintBoundary(
                         child: widget.recorderMode &&
                                 _recorderController != null

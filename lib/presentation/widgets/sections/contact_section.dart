@@ -173,7 +173,7 @@ class _ContactSectionState extends ConsumerState<ContactSection> {
         ),
         SizedBox(height: 14 * u),
         Text(
-          'Let’s Architect Your\nNext Mobile Flagship',
+          'Hiring a Senior\nMobile Engineer?',
           style: PortfolioType.interTight(
             size: (widget.isMobile ? 34 : 52) * u,
             weight: 500,
@@ -184,7 +184,7 @@ class _ContactSectionState extends ConsumerState<ContactSection> {
         ),
         SizedBox(height: 20 * u),
         Text(
-          'Available for senior Flutter & Android engineering roles, mission-critical migrations, and high-reliability mobile builds.',
+          'Open to senior Flutter & Android roles. Email is fastest — I reply within a day.',
           style: PortfolioType.interTight(
             size: 15 * u,
             weight: 400,
@@ -245,36 +245,6 @@ class _ContactSectionState extends ConsumerState<ContactSection> {
                   ),
                 ],
               ),
-              SizedBox(height: 8 * u),
-              Wrap(
-                spacing: 8 * u,
-                runSpacing: 6 * u,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  BrandIcon(
-                    kind: SocialBrandKind.phone,
-                    size: 15 * u,
-                    color: PortfolioColors.burgundyAccent,
-                  ),
-                  Text(
-                    '${profile.phoneDisplay}  ·  ${profile.location}',
-                    style: PortfolioType.interTight(
-                      size: 13.5 * u,
-                      weight: 500,
-                      color: PortfolioColors.statementGrey,
-                    ),
-                  ),
-                  _ChannelButton(
-                    u: u,
-                    brandKind: SocialBrandKind.phone,
-                    label: 'Copy Phone',
-                    onTap: () => actions.copyToClipboard(
-                      profile.phoneDisplay,
-                      label: 'Phone',
-                    ),
-                  ),
-                ],
-              ),
               SizedBox(height: 18 * u),
               Wrap(
                 spacing: 8 * u,
@@ -284,13 +254,13 @@ class _ContactSectionState extends ConsumerState<ContactSection> {
                     u: u,
                     brandKind: SocialBrandKind.whatsApp,
                     label: 'Chat on WhatsApp ↗',
-                    primary: true,
                     onTap: () => vm.sendOnWhatsApp(),
                   ),
                   _ChannelButton(
                     u: u,
                     leadingIcon: Icons.download_rounded,
                     label: 'Download Resume (PDF)',
+                    primary: true,
                     onTap: () => actions.downloadResume(),
                   ),
                   _ChannelButton(
@@ -357,7 +327,7 @@ class _ContactSectionState extends ConsumerState<ContactSection> {
             ),
             SizedBox(height: 12 * u),
             Text(
-              'Scope: ${inquiryState.selectedScopeLabel} (${inquiryState.selectedTimelineLabel}).\nSend directly to Uthaya on WhatsApp or email ${profile.email}.',
+              'Scope: ${inquiryState.selectedScopeLabel} (${inquiryState.selectedTimelineLabel}).\nSend directly to Uthaya at ${profile.email}.',
               style: PortfolioType.interTight(
                 size: 14.5 * u,
                 weight: 400,
@@ -540,64 +510,18 @@ class _ContactSectionState extends ConsumerState<ContactSection> {
             maxLines: 3,
           ),
           SizedBox(height: 20 * u),
-          if (widget.isMobile) ...[
-            SizedBox(
-              width: double.infinity,
-              child: _buildWhatsAppSubmitButton(u, vm),
-            ),
-            SizedBox(height: 10 * u),
-            SizedBox(
-              width: double.infinity,
-              child: _buildLogBriefButton(
-                u,
-                'Send via Email ↗',
-                () => vm.sendViaEmail(),
-                brandKind: SocialBrandKind.gmail,
-              ),
-            ),
-            SizedBox(height: 10 * u),
-            SizedBox(
-              width: double.infinity,
-              child: _buildLogBriefButton(
-                u,
-                'Submit Project / Role Inquiry ↗',
-                vm.submit,
-              ),
-            ),
-          ] else
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    Expanded(child: _buildWhatsAppSubmitButton(u, vm)),
-                    SizedBox(width: 12 * u),
-                    Expanded(
-                      child: _buildLogBriefButton(
-                        u,
-                        'Send via Email ↗',
-                        () => vm.sendViaEmail(),
-                        brandKind: SocialBrandKind.gmail,
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 10 * u),
-                _buildLogBriefButton(
-                  u,
-                  'Log Inquiry Brief ↗',
-                  vm.submit,
-                ),
-              ],
-            ),
+          SizedBox(
+            width: double.infinity,
+            child: _buildEmailSubmitButton(u, vm),
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildWhatsAppSubmitButton(double u, ContactInquiryViewModel vm) {
+  Widget _buildEmailSubmitButton(double u, ContactInquiryViewModel vm) {
     return ElevatedButton.icon(
-      onPressed: () => vm.sendOnWhatsApp(),
+      onPressed: () => vm.sendViaEmail(),
       style: ElevatedButton.styleFrom(
         backgroundColor: PortfolioColors.burgundy,
         foregroundColor: PortfolioColors.textLight,
@@ -606,68 +530,18 @@ class _ContactSectionState extends ConsumerState<ContactSection> {
         elevation: 0,
       ),
       icon: BrandIcon(
-        kind: SocialBrandKind.whatsApp,
+        kind: SocialBrandKind.gmail,
         size: 15 * u,
         color: PortfolioColors.textLight,
       ),
       label: Text(
-        'Send on WhatsApp ↗',
+        'Send Email ↗',
         style: PortfolioType.interTight(
           size: 14 * u,
           weight: 600,
           color: PortfolioColors.textLight,
         ),
       ),
-    );
-  }
-
-  Widget _buildLogBriefButton(
-    double u,
-    String label,
-    VoidCallback onPressed, {
-    SocialBrandKind? brandKind,
-  }) {
-    final child = brandKind != null
-        ? Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              BrandIcon(
-                kind: brandKind,
-                size: 15 * u,
-                color: PortfolioColors.textLight,
-              ),
-              SizedBox(width: 8 * u),
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: PortfolioType.interTight(
-                    size: widget.isMobile ? 13.5 * u : 14 * u,
-                    weight: 600,
-                    color: PortfolioColors.textLight,
-                  ),
-                ),
-              ),
-            ],
-          )
-        : Text(
-            label,
-            style: PortfolioType.interTight(
-              size: widget.isMobile ? 13.5 * u : 14 * u,
-              weight: 600,
-              color: PortfolioColors.textLight,
-            ),
-          );
-    return OutlinedButton(
-      onPressed: onPressed,
-      style: OutlinedButton.styleFrom(
-        side: BorderSide(color: Colors.white.withValues(alpha: 0.25)),
-        padding: EdgeInsets.symmetric(vertical: 15 * u),
-        shape: const StadiumBorder(),
-      ),
-      child: child,
     );
   }
 
